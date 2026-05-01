@@ -69,8 +69,8 @@
             <!-- Bloque de Cita -->
             <div class="flex justify-around items-center bg-white p-4 rounded-3xl shadow-md border border-blue-100">
                 <div class="text-center border-r border-gray-100 pr-4">
-                    <p class="text-xs uppercase font-black text-blue-500">Viernes</p>
-                    <p class="text-3xl font-black text-slate-800">22</p>
+                    <p class="text-xs uppercase font-black text-blue-500">Sábado</p>
+                    <p class="text-3xl font-black text-slate-800">23</p>
                     <p class="text-xs uppercase font-black text-blue-500">Mayo</p>
                 </div>
                 <div class="text-center">
@@ -146,7 +146,7 @@
     <div class="mt-8 text-center space-y-2">
         <p class="text-blue-200 text-xs font-bold uppercase opacity-80">Organizado por la familia de Hugo</p>
         <button id="admin-btn" class="text-blue-100/40 text-[10px] uppercase font-bold tracking-widest border border-blue-100/20 px-4 py-1 rounded-full">
-            Acceso Administrador (3 clicks)
+            Lista de Invitados (3 clicks)
         </button>
     </div>
 
@@ -177,12 +177,11 @@
 
         // Comprobamos si estamos en la vista previa o en tu propio GitHub
         if (typeof __firebase_config !== 'undefined') {
-            // MODO 1: Vista previa (Usa la BBDD automática)
             firebaseConfig = JSON.parse(__firebase_config);
             const appId = typeof __app_id !== 'undefined' ? __app_id : 'hugo-cumple';
             collectionPath = ['artifacts', appId, 'public', 'data', 'invitados'];
         } else {
-            // MODO 2: Tu GitHub (REEMPLAZA ESTO CON TUS CLAVES DE FIREBASE)
+           // MODO 2: Tu GitHub (REEMPLAZA ESTO CON TUS CLAVES DE FIREBASE)
             firebaseConfig = {
                 apiKey: "AIzaSyBQ8vzixJmMrIf3Y9x2TOoJ3bcupiHmA-k",
                 authDomain: "cumple-hugo.firebaseapp.com",
@@ -228,7 +227,6 @@
             btnSave.innerText = "Apuntando...";
 
             try {
-                // Selecciona la ruta correcta según donde esté alojada la web
                 const ref = collection(db, ...collectionPath);
                 
                 await addDoc(ref, {
@@ -239,7 +237,7 @@
                 document.getElementById('rsvp-box').classList.add('hidden');
                 document.getElementById('ok-msg').classList.remove('hidden');
             } catch (e) {
-                alert("Error de conexión. Si estás en GitHub, verifica que pusiste tus claves de Firebase.");
+                alert("Error de conexión. Si estás en GitHub, verifica tus claves de Firebase.");
                 console.error(e);
                 btnSave.disabled = false;
                 btnSave.innerText = "¡Me apunto!";
@@ -259,10 +257,10 @@
 
         // Escuchar cambios en la lista
         onAuthStateChanged(auth, (user) => {
+            const list = document.getElementById('guest-list');
             if (user) {
                 const q = query(collection(db, ...collectionPath));
                 onSnapshot(q, (snap) => {
-                    const list = document.getElementById('guest-list');
                     const badge = document.getElementById('total-badge');
                     list.innerHTML = "";
                     let total = 0;
@@ -285,7 +283,19 @@
                     badge.innerText = total;
                 }, (error) => {
                     console.error("Error leyendo Firebase:", error);
+                    list.innerHTML = `<div class="bg-red-500/20 border border-red-500 p-4 rounded-xl text-center">
+                        <p class="text-red-400 font-bold mb-1">⚠️ Error de lectura</p>
+                        <p class="text-slate-300 text-xs">Asegúrate de haber activado la base de datos Firestore y configurado correctamente las claves.</p>
+                    </div>`;
                 });
+            } else {
+                // Si la autenticación anónima falla o no está activada en Firebase Console
+                if (typeof __firebase_config === 'undefined') {
+                    list.innerHTML = `<div class="bg-yellow-500/20 border border-yellow-500 p-4 rounded-xl text-center">
+                        <p class="text-yellow-400 font-bold mb-1">⚠️ Falta Autenticación</p>
+                        <p class="text-slate-300 text-xs">Ve a Firebase Console > Authentication > Sign-in method, y activa el inicio de sesión <strong>Anónimo</strong>.</p>
+                    </div>`;
+                }
             }
         });
     </script>
