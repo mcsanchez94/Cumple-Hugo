@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta etiquetas para WhatsApp (CUIDADO: añadir ?v=2 al enviar para refrescar la foto) -->
+    <title>¡9 AÑOS DE HUGO! ⚽🏊‍♂️</title>
+    <meta property="og:title" content="¡Estás invitado al cumple de HUGO!">
+    <meta property="og:description" content="Fútbol, Piscina, Futbolín y mucha diversión. ¡Confirma aquí!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518605336396-6a6a24ad24fe?q=80&w=800&auto=format&fit=crop">
+    <meta property="og:type" content="website">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Bangers&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #0ea5e9; }
+        .title-font { font-family: 'Luckiest Guy', cursive; }
+        .accent-font { font-family: 'Bangers', cursive; letter-spacing: 2px; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #22c55e 100%);
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid #e2e8f0;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hidden-admin { display: none !important; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 pb-12">
+
+    <!-- Tarjeta Principal -->
+    <div class="max-w-md w-full bg-slate-50 rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white relative">
+        
+        <!-- Cabecera Espectacular -->
+        <div class="hero-gradient p-8 text-center text-white relative">
+            <div class="absolute top-2 left-2 opacity-30 text-4xl transform -rotate-12">⚽</div>
+            <div class="absolute top-4 right-4 opacity-30 text-4xl transform rotate-12">🏊‍♂️</div>
+            
+            <p class="accent-font text-2xl mb-2 tracking-tighter uppercase">¡Prepárate para la acción!</p>
+            <h1 class="title-font text-7xl drop-shadow-[0_5px_0_rgba(0,0,0,0.2)] mb-2">HUGO</h1>
+            <div class="inline-block bg-yellow-400 text-blue-900 px-8 py-2 rounded-full font-black text-2xl transform -rotate-3 shadow-lg">
+                ¡9 AÑOS!
+            </div>
+        </div>
+
+        <div class="p-6 space-y-8">
+            
+            <!-- Bloque de Cita -->
+            <div class="flex justify-around items-center bg-white p-4 rounded-3xl shadow-md border border-blue-100">
+                <div class="text-center border-r border-gray-100 pr-4">
+                    <p class="text-xs uppercase font-black text-blue-500">Sábado</p>
+                    <p class="text-3xl font-black text-slate-800">23</p>
+                    <p class="text-xs uppercase font-black text-blue-500">Mayo</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-xs uppercase font-black text-green-500">Hora</p>
+                    <p class="text-3xl font-black text-slate-800">16:30</p>
+                    <p class="text-xs uppercase font-black text-green-500">Tarde</p>
+                </div>
+            </div>
+
+            <!-- Sección de Diversión: ¡Aquí está todo! -->
+            <div class="space-y-4">
+                <h3 class="accent-font text-3xl text-center text-slate-800">¿Qué nos espera?</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="activity-card border-b-green-500">
+                        <span class="text-3xl mb-1">⚽</span>
+                        <span class="font-black text-xs text-slate-700 uppercase">Campo Fútbol</span>
+                    </div>
+                    <div class="activity-card border-b-blue-400">
+                        <span class="text-3xl mb-1">🏊‍♂️</span>
+                        <span class="font-black text-xs text-slate-700 uppercase">Piscina</span>
+                    </div>
+                    <div class="activity-card border-b-red-500">
+                        <span class="text-3xl mb-1">🎯</span>
+                        <span class="font-black text-xs text-slate-700 uppercase">Diana</span>
+                    </div>
+                    <div class="activity-card border-b-yellow-500">
+                        <span class="text-3xl mb-1">🕹️</span>
+                        <span class="font-black text-xs text-slate-700 uppercase">Futbolín</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aviso Bañador -->
+            <div class="bg-blue-600 text-white p-5 rounded-3xl flex items-center space-x-4 shadow-xl floating">
+                <div class="text-5xl">🩳</div>
+                <div>
+                    <p class="font-black uppercase text-lg leading-none">¡OJO!</p>
+                    <p class="font-bold text-blue-100 text-sm">No olvides traer el bañador y la toalla.</p>
+                </div>
+            </div>
+
+            <!-- Registro -->
+            <div id="rsvp-box" class="bg-white p-6 rounded-[2rem] border-4 border-dashed border-green-400 space-y-4 shadow-inner">
+                <h3 class="font-black text-center text-slate-800 uppercase tracking-tight">Confirma tu asistencia</h3>
+                <input type="text" id="name-input" placeholder="Nombre del niño/a" class="w-full bg-slate-100 p-4 rounded-2xl border-none focus:ring-4 focus:ring-green-300 outline-none font-bold text-slate-700">
+                <div class="flex items-center space-x-2">
+                    <label class="font-bold text-xs text-slate-500 uppercase">¿Cuántos?</label>
+                    <select id="count-input" class="flex-1 bg-slate-100 p-3 rounded-xl border-none font-bold text-slate-700">
+                        <option value="1">1 Niño</option>
+                        <option value="2">2 Niños</option>
+                        <option value="3">3 Niños</option>
+                    </select>
+                </div>
+                <button id="save-btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-black py-4 rounded-2xl shadow-[0_5px_0_#16a34a] active:shadow-none active:translate-y-1 transition-all uppercase">
+                    ¡Me apunto!
+                </button>
+            </div>
+
+            <!-- Mensaje OK -->
+            <div id="ok-msg" class="hidden bg-yellow-400 p-8 rounded-[2rem] text-center shadow-xl">
+                <p class="text-5xl mb-2">🤘</p>
+                <p class="font-black text-blue-900 text-xl uppercase">¡Listo! Hugo te espera</p>
+            </div>
+
+            <!-- Ubicación -->
+            <a href="https://maps.google.com/?q=37.506329,-6.021220" target="_blank" class="block bg-slate-800 text-white text-center py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-slate-700 transition-colors">
+                📍 Cómo llegar al campo
+            </a>
+        </div>
+    </div>
+
+    <!-- Pie de página con botón de Administrador visible -->
+    <div class="mt-8 text-center space-y-2">
+        <p class="text-blue-200 text-xs font-bold uppercase opacity-80">Organizado por la familia de Hugo</p>
+        <button id="admin-btn" class="text-blue-100/40 text-[10px] uppercase font-bold tracking-widest border border-blue-100/20 px-4 py-1 rounded-full">
+            Acceso Administrador (3 clicks)
+        </button>
+    </div>
+
+    <!-- Panel Admin -->
+    <div id="admin-modal" class="hidden-admin fixed inset-0 bg-slate-900/95 z-50 p-6 backdrop-blur-sm flex flex-col">
+        <div class="flex justify-between items-center border-b border-slate-700 pb-4 mb-6">
+            <h2 class="text-yellow-400 title-font text-2xl uppercase">Lista Asistentes</h2>
+            <div id="total-badge" class="bg-green-500 text-white px-4 py-1 rounded-full font-black text-xl shadow-lg">0</div>
+        </div>
+        
+        <div id="guest-list" class="flex-1 overflow-y-auto space-y-3 pr-2">
+            <p class="text-slate-500 italic text-center">Cargando...</p>
+        </div>
+
+        <button onclick="document.getElementById('admin-modal').classList.add('hidden-admin')" class="mt-6 w-full bg-white text-slate-900 py-4 rounded-2xl font-black uppercase shadow-xl active:scale-95 transition-transform">Cerrar</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        // ==========================================
+        // CONFIGURACIÓN DUAL (Canvas vs GitHub)
+        // ==========================================
+        let firebaseConfig;
+        let collectionPath;
+
+        // Comprobamos si estamos en la vista previa o en tu propio GitHub
+        if (typeof __firebase_config !== 'undefined') {
+            // MODO 1: Vista previa (Usa la BBDD automática)
+            firebaseConfig = JSON.parse(__firebase_config);
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'hugo-cumple';
+            collectionPath = ['artifacts', appId, 'public', 'data', 'invitados'];
+        } else {
+            // MODO 2: Tu GitHub (REEMPLAZA ESTO CON TUS CLAVES DE FIREBASE)
+            firebaseConfig = {
+                apiKey: "AIzaSyBQ8vzixJmMrIf3Y9x2TOoJ3bcupiHmA-k",
+                authDomain: "cumple-hugo.firebaseapp.com",
+                projectId: "cumple-hugo",
+                storageBucket: "cumple-hugo.firebasestorage.app",
+                messagingSenderId: "271888671381",
+                appId: "1:271888671381:web:f37c8f9cf262afe2d7719c"
+            };
+            // En tu base de datos la colección se llamará simplemente 'invitados'
+            collectionPath = ['invitados']; 
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Autenticación
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("Error Auth:", error);
+            }
+        };
+        initAuth();
+
+        const btnSave = document.getElementById('save-btn');
+        const inputName = document.getElementById('name-input');
+        const inputCount = document.getElementById('count-input');
+        const adminBtn = document.getElementById('admin-btn');
+        const adminModal = document.getElementById('admin-modal');
+
+        // Guardar Datos
+        btnSave.onclick = async () => {
+            const name = inputName.value.trim();
+            if(!name) return alert("¡Dinos tu nombre!");
+
+            btnSave.disabled = true;
+            btnSave.innerText = "Apuntando...";
+
+            try {
+                // Selecciona la ruta correcta según donde esté alojada la web
+                const ref = collection(db, ...collectionPath);
+                
+                await addDoc(ref, {
+                    nombre: name,
+                    ninos: parseInt(inputCount.value),
+                    fecha: new Date().toISOString()
+                });
+                document.getElementById('rsvp-box').classList.add('hidden');
+                document.getElementById('ok-msg').classList.remove('hidden');
+            } catch (e) {
+                alert("Error de conexión. Si estás en GitHub, verifica que pusiste tus claves de Firebase.");
+                console.error(e);
+                btnSave.disabled = false;
+                btnSave.innerText = "¡Me apunto!";
+            }
+        };
+
+        // Lógica Admin (3 clicks)
+        let adminClicks = 0;
+        adminBtn.onclick = () => {
+            adminClicks++;
+            if(adminClicks >= 3) {
+                adminModal.classList.remove('hidden-admin');
+                adminClicks = 0;
+            }
+            setTimeout(() => { if(adminClicks > 0) adminClicks = 0; }, 3000);
+        };
+
+        // Escuchar cambios en la lista
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const q = query(collection(db, ...collectionPath));
+                onSnapshot(q, (snap) => {
+                    const list = document.getElementById('guest-list');
+                    const badge = document.getElementById('total-badge');
+                    list.innerHTML = "";
+                    let total = 0;
+
+                    if(snap.empty) {
+                        list.innerHTML = '<p class="text-slate-500 italic text-center py-8">Aún no hay nadie en la lista...</p>';
+                    }
+
+                    snap.forEach(doc => {
+                        const d = doc.data();
+                        total += d.ninos;
+                        const div = document.createElement('div');
+                        div.className = "bg-slate-800 p-4 rounded-2xl flex justify-between items-center border border-slate-700 shadow-lg";
+                        div.innerHTML = `
+                            <span class="text-white font-bold text-lg">${d.nombre}</span>
+                            <span class="bg-yellow-400 text-slate-900 px-3 py-1 rounded-lg font-black text-sm">${d.ninos} NIÑOS</span>
+                        `;
+                        list.appendChild(div);
+                    });
+                    badge.innerText = total;
+                }, (error) => {
+                    console.error("Error leyendo Firebase:", error);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
